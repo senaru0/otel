@@ -1,0 +1,62 @@
+Önceki düzenleme — 39 kontrol:
+OK başlangıç odaları
+OK hatalı giriş
+OK doğru giriş
+OK tekrar oda numarası
+OK NaN fiyat
+OK sonsuz fiyat
+OK oda ekleme
+OK ters tarih
+OK sıfır kişi
+OK ondalıklı kişi
+OK hatalı telefon
+OK kapasite aşımı
+OK ücret önizleme
+OK rezervasyon oluşturma
+OK çakışma engeli
+OK çıkış günü tekrar giriş
+OK model sözlük uyumu
+OK aktif oda silme engeli
+OK aktif kapasite koruması
+OK aktif bakım engeli
+OK günlük doluluk sınırı
+OK günlük müşteri
+OK müşteri arama
+OK rezervasyon detay
+OK aynı odada rezervasyon fiyatı korunuyor
+OK oda değişimi ve JSON alanları
+OK iptal gelir hariç
+OK iptal sonrası oda boş
+OK dosya yazma hatası
+OK bozuk JSON korunuyor
+OK bozuk veri ezilmedi
+OK müşteri paneli açılıyor
+OK müşteri arayüzünden gerçek kayıt
+OK müşteri sorgu detayı
+OK yanlış giriş pencereyi açmıyor
+OK admin paneli ve rezervasyonlar açılıyor
+OK müşteri kayıtları admin panelinde
+OK admin çıkışında yetki kapanıyor
+OK beklenmeyen arayüz hatası yok
+39 kontrol başarılı
+
+
+Son modüler düzenleme — yeniden çalıştırılan testler:
+test_cakisma (test_rezervasyon.RezervasyonTestleri.test_cakisma) ... ok
+test_cikis_gunu (test_rezervasyon.RezervasyonTestleri.test_cikis_gunu) ... ok
+test_gecersiz_kisi (test_rezervasyon.RezervasyonTestleri.test_gecersiz_kisi) ... ok
+test_gecmis_tarih (test_rezervasyon.RezervasyonTestleri.test_gecmis_tarih) ... ok
+test_iptal (test_rezervasyon.RezervasyonTestleri.test_iptal) ... ok
+test_iso_tarih (test_rezervasyon.RezervasyonTestleri.test_iso_tarih) ... ok
+test_json_kayit (test_rezervasyon.RezervasyonTestleri.test_json_kayit) ... ok
+test_kapasite (test_rezervasyon.RezervasyonTestleri.test_kapasite) ... ok
+test_kayit_hatasi (test_rezervasyon.RezervasyonTestleri.test_kayit_hatasi) ... ok
+test_noktali_tarih (test_rezervasyon.RezervasyonTestleri.test_noktali_tarih) ... ok
+test_oda_arama (test_rezervasyon.RezervasyonTestleri.test_oda_arama) ... ok
+test_ters_tarih (test_rezervasyon.RezervasyonTestleri.test_ters_tarih) ... ok
+test_tutar_ve_sorgu (test_rezervasyon.RezervasyonTestleri.test_tutar_ve_sorgu) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.006s
+
+OK

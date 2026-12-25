@@ -1,0 +1,62 @@
+[
+    {
+        "rez_no": "REZ-631374",
+        "oda_no": "102",
+        "ad": "Emre",
+        "soyad": "Fistikci",
+        "telefon": "5059988434",
+        "giris_tarihi": "2026-12-13",
+        "cikis_tarihi": "2026-12-14",
+        "kisi_sayisi": 1,
+        "toplam_tutar": 2400.0,
+        "oda_tipi": "Çift Kişilik",
+        "gecelik_fiyat": 2400.0,
+        "gece_sayisi": 1,
+        "durum": "Tamamlandı"
+    },
+    {
+        "rez_no": "REZ-693BC3",
+        "oda_no": "102",
+        "ad": "sena",
+        "soyad": "colak",
+        "telefon": "05059988434",
+        "giris_tarihi": "2026-12-15",
+        "cikis_tarihi": "2026-12-19",
+        "kisi_sayisi": 1,
+        "toplam_tutar": 9600.0,
+        "oda_tipi": "Çift Kişilik",
+        "gecelik_fiyat": 2400.0,
+        "gece_sayisi": 4,
+        "durum": "Tamamlandı"
+    },
+    {
+        "rez_no": "REZ-495E5E",
+        "ad": "sena",
+        "soyad": "colak",
+        "telefon": "5555998845",
+        "oda_no": "101",
+        "oda_tipi": "Tek Kişilik",
+        "giris_tarihi": "2026-12-15",
+        "cikis_tarihi": "2026-12-16",
+        "kisi_sayisi": 1,
+        "gece_sayisi": 1,
+        "gecelik_fiyat": 1500.0,
+        "toplam_tutar": 1500.0,
+        "durum": "Tamamlandı"
+    },
+    {
+        "rez_no": "REZ-1CDFC7",
+        "ad": "asd",
+        "soyad": "asd",
+        "telefon": "50505724174",
+        "oda_no": "101",
+        "oda_tipi": "Tek Kişilik",
+        "giris_tarihi": "2026-12-25",
+        "cikis_tarihi": "2026-12-26",
+        "kisi_sayisi": 1,
+        "gece_sayisi": 1,
+        "gecelik_fiyat": 1500.0,
+        "toplam_tutar": 1500.0,
+        "durum": "Aktif"
+    }
+]

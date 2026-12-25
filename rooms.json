@@ -1,0 +1,44 @@
+[
+    {
+        "oda_no": "101",
+        "tip": "Tek Kişilik",
+        "kapasite": 1,
+        "gecelik_fiyat": 1500.0,
+        "durum": "Aktif"
+    },
+    {
+        "oda_no": "102",
+        "tip": "Çift Kişilik",
+        "kapasite": 2,
+        "gecelik_fiyat": 2400.0,
+        "durum": "Aktif"
+    },
+    {
+        "oda_no": "201",
+        "tip": "Aile Odası",
+        "kapasite": 4,
+        "gecelik_fiyat": 3600.0,
+        "durum": "Aktif"
+    },
+    {
+        "oda_no": "301",
+        "tip": "Suit Oda",
+        "kapasite": 3,
+        "gecelik_fiyat": 4800.0,
+        "durum": "Aktif"
+    },
+    {
+        "oda_no": "103",
+        "tip": "Aile Odası",
+        "kapasite": 5,
+        "gecelik_fiyat": 5000.0,
+        "durum": "Bakımda"
+    },
+    {
+        "oda_no": "104",
+        "tip": "Tek Kişilik",
+        "kapasite": 1,
+        "gecelik_fiyat": 5000.0,
+        "durum": "Bakımda"
+    }
+]
