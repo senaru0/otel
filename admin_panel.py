@@ -1,7 +1,10 @@
+import os
+import shutil
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
 from datetime import date
 
+import storage
 import tema
 import ui_helpers
 from ek_islevler import gunluk_musteriler, musteri_satirlari, rezervasyon_detayi
@@ -196,6 +199,11 @@ class YoneticiPaneli(tk.Toplevel):
         self.cmb_oda_durum.set("Aktif")
         self.cmb_oda_durum.grid(row=0, column=9, padx=4)
 
+        self.foto_yolu = ""
+        ttk.Label(form, text="Fotoğraf (PNG):").grid(row=0, column=10, padx=4)
+        self.btn_foto = ttk.Button(form, text="Fotoğraf seç", command=self._foto_sec)
+        self.btn_foto.grid(row=0, column=11, padx=4)
+
         btns = ttk.Frame(form)
         btns.grid(row=1, column=0, columnspan=10, sticky="e", pady=(8, 0))
         ttk.Button(btns, text="Ekle", style="Ana.TButton", command=self._oda_ekle).pack(side="left", padx=4)
@@ -212,6 +220,38 @@ class YoneticiPaneli(tk.Toplevel):
         )
         self.tree_odalar.bind("<<TreeviewSelect>>", self._oda_secildi)
 
+    def _foto_sec(self):
+        yol = filedialog.askopenfilename(parent=self, title="Oda fotoğrafı seç", filetypes=[("PNG görseli", "*.png")])
+        if not yol:
+            return
+        try:
+            tk.PhotoImage(master=self, file=yol)
+        except tk.TclError:
+            ui_helpers.hata_goster("Dosya açılamadı. Geçerli bir PNG görseli seçin.")
+            return
+        self.foto_yolu = yol
+        ad = os.path.basename(yol)
+        self.btn_foto.config(text=ad if len(ad) <= 18 else ad[:15] + "...")
+
+    def _foto_temizle(self):
+        self.foto_yolu = ""
+        self.btn_foto.config(text="Fotoğraf seç")
+
+    def _foto_kaydet(self, oda_no):
+        if not self.foto_yolu:
+            return
+        klasor = os.path.join(storage.KLASOR, "gorseller")
+        hedef = os.path.join(klasor, f"{oda_no}.png")
+        try:
+            if os.path.basename(oda_no) != oda_no:
+                raise OSError
+            os.makedirs(klasor, exist_ok=True)
+            if not (os.path.exists(hedef) and os.path.samefile(self.foto_yolu, hedef)):
+                shutil.copyfile(self.foto_yolu, hedef)
+        except OSError:
+            ui_helpers.uyari_goster("Oda kaydedildi ancak fotoğraf kopyalanamadı.")
+        self._foto_temizle()
+
     def _odalari_listele(self):
         satirlar = [
             (o.oda_no, o.tip, o.kapasite, f"{o.gecelik_fiyat:.2f}", o.durum)
@@ -224,6 +264,7 @@ class YoneticiPaneli(tk.Toplevel):
         if not secili:
             return
         v = self.tree_odalar.item(secili[0], "values")
+        self._foto_temizle()
         self.ent_oda_no.delete(0, tk.END)
         self.ent_oda_no.insert(0, v[0])
         self.cmb_oda_tip.set(v[1])
@@ -235,13 +276,14 @@ class YoneticiPaneli(tk.Toplevel):
 
     def _oda_ekle(self):
         try:
-            self.sistem.oda_ekle(
+            oda = self.sistem.oda_ekle(
                 self.ent_oda_no.get(),
                 self.cmb_oda_tip.get(),
                 self.ent_oda_kap.get(),
                 self.ent_oda_fiyat.get(),
                 self.cmb_oda_durum.get(),
             )
+            self._foto_kaydet(oda.oda_no)
             ui_helpers.bilgi_goster("Yeni oda eklendi.")
             self._tumunu_yenile()
         except ValueError as err:
@@ -249,13 +291,14 @@ class YoneticiPaneli(tk.Toplevel):
 
     def _oda_guncelle(self):
         try:
-            self.sistem.oda_guncelle(
+            oda = self.sistem.oda_guncelle(
                 self.ent_oda_no.get(),
                 self.cmb_oda_tip.get(),
                 self.ent_oda_kap.get(),
                 self.ent_oda_fiyat.get(),
                 self.cmb_oda_durum.get(),
             )
+            self._foto_kaydet(oda.oda_no)
             ui_helpers.bilgi_goster("Oda güncellendi.")
             self._tumunu_yenile()
         except ValueError as err:
