@@ -72,12 +72,16 @@ def akisli(cerceve, en_az=165):
         onceki[0] = n
         for i in range(12):
             cerceve.columnconfigure(i, weight=int(i < n), uniform="a" if i < n else "")
-        for i, grup in enumerate(gruplar):
+        alanlar = [g for g in gruplar if not isinstance(g[0], ttk.Frame)]
+        for i, grup in enumerate(alanlar):
             satir, sutun = divmod(i, n)
             for j, w in enumerate(grup):
                 alt = j or not isinstance(w, ttk.Label)
                 w.grid(row=satir * 2 + int(bool(alt)), column=sutun, columnspan=1,
                        sticky="ew" if alt else "w", padx=5, pady=2)
+        alt_satir = (len(alanlar) + n - 1) // n * 2
+        for i, grup in enumerate(g for g in gruplar if isinstance(g[0], ttk.Frame)):
+            grup[0].grid(row=alt_satir + i, column=0, columnspan=n, sticky="e", padx=5, pady=(8, 0))
 
     cerceve.bind("<Configure>", diz)
 

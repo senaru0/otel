@@ -32,7 +32,7 @@
         "tip": "Aile Odası",
         "kapasite": 5,
         "gecelik_fiyat": 5000.0,
-        "durum": "Bakımda"
+        "durum": "Aktif"
     },
     {
         "oda_no": "104",
